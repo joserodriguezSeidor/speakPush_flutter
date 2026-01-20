@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "80992066070",
+    "project_id": "flutter-poc-push-8d103",
+    "storage_bucket": "flutter-poc-push-8d103.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:80992066070:android:196b75790cff4bf2e6b337",
+        "android_client_info": {
+          "package_name": "com.seidor.speakpush_flutter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDWzQ_6ccIEZMuaCEd1eDjtD0Edo77TQdY"
+        },
+        {
+          "current_key": "AIzaSyDOfsUKnUZ3nrJz-3UxyfAIaLA0gioK2ws"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:80992066070:android:ecaf0333497f5839e6b337",
+        "android_client_info": {
+          "package_name": "com.seidoropentrends.testing.flutter.push_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDWzQ_6ccIEZMuaCEd1eDjtD0Edo77TQdY"
+        },
+        {
+          "current_key": "AIzaSyDOfsUKnUZ3nrJz-3UxyfAIaLA0gioK2ws"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
