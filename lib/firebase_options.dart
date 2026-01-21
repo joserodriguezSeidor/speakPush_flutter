@@ -51,7 +51,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyDWzQ_6ccIEZMuaCEd1eDjtD0Edo77TQdY',
-    appId: '1:80992066070:android:196b75790cff4bf2e6b337',
+    appId: '1:80992066070:android:962ba88d88385af5e6b337',
     messagingSenderId: '80992066070',
     projectId: 'flutter-poc-push-8d103',
     storageBucket: 'flutter-poc-push-8d103.firebasestorage.app',
@@ -59,10 +59,10 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyCZkcEwu5_BTQvKUOSA_buZDZ6kNyGaS1g',
-    appId: '1:80992066070:ios:8f811d26e4bf6322e6b337',
+    appId: '1:80992066070:ios:afdf7a34b6df31c9e6b337',
     messagingSenderId: '80992066070',
     projectId: 'flutter-poc-push-8d103',
     storageBucket: 'flutter-poc-push-8d103.firebasestorage.app',
-    iosBundleId: 'com.example.speakpushFlutter.RunnerTests',
+    iosBundleId: 'com.seidor.speakpush-flutter',
   );
 }
