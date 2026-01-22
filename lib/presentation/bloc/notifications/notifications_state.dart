@@ -3,7 +3,7 @@ part of 'notifications_bloc.dart';
 final class NotificationsState extends Equatable {
 
   final AuthorizationStatus status;
-  // TODO: Crear mi modelo de notis
+
   final List<dynamic> notifications;
 
   const NotificationsState({

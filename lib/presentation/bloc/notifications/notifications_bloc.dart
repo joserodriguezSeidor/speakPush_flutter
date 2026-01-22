@@ -1,4 +1,5 @@
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -8,13 +9,10 @@ import 'dart:io' show Platform;
 part 'notifications_event.dart';
 part 'notifications_state.dart';
 
-
-
-
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
 
-  print('Handling a background message ${message.messageId}');
+  debugPrint('Handling a background message ${message.messageId}');
 }
 
 class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
@@ -51,47 +49,41 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
     add(NotificationsStatusChanged(settings.authorizationStatus));
   }
 
-  // void _getFCMToken() async {
-  //   // final settings = await messaging.getNotificationSettings();
-  //   if (state.status != AuthorizationStatus.authorized) return;
-
-  //   final token = await messaging.getToken();
-  //   print(token);
-  // }
-
   void _getFCMToken() async {
-  if (state.status != AuthorizationStatus.authorized &&
-      state.status != AuthorizationStatus.provisional) {
-    return;
-  }
-
-  // iOS: espera a que haya APNs token antes de pedir FCM token (evita apns-token-not-set)
-  if (Platform.isIOS) {
-    String? apnsToken;
-    for (var i = 0; i < 10; i++) {
-      apnsToken = await messaging.getAPNSToken();
-      if (apnsToken != null) break;
-      await Future.delayed(const Duration(milliseconds: 300));
-    }
-    // Si sigue siendo null, no petamos: simplemente lo reintentaremos más tarde
-    if (apnsToken == null) {
-      print('APNs token aún no disponible. Reintentaremos luego.');
+    if (state.status != AuthorizationStatus.authorized &&
+        state.status != AuthorizationStatus.provisional) {
       return;
     }
+
+    // iOS: espera a que haya APNs token antes de pedir FCM token (evita apns-token-not-set)
+    if (Platform.isIOS) {
+      String? apnsToken;
+      for (var i = 0; i < 10; i++) {
+        apnsToken = await messaging.getAPNSToken();
+        if (apnsToken != null) break;
+        await Future.delayed(const Duration(milliseconds: 300));
+      }
+      // Si sigue siendo null, no petamos: simplemente lo reintentaremos más tarde
+      if (apnsToken == null) {
+        debugPrint('APNs token aún no disponible. Reintentaremos luego.');
+        return;
+      } else {
+        debugPrint('apnsToken: $apnsToken');
+        
+      }
+    }
+
+    final token = await messaging.getToken();
+    debugPrint('FCM token: $token');
   }
 
-  final token = await messaging.getToken();
-  print('FCM token: $token');
-}
-
-
   void _handleRemoteMessage(RemoteMessage message) {
-    print('Got a message');
-    print('Message data: ${message.data}');
+    debugPrint('Got a message');
+    debugPrint('Message data: ${message.data}');
 
     if (message.notification == null) return;
 
-    print('Message also contained a notification: ${message.notification}');
+    debugPrint('Message also contained a notification: ${message.notification}');
   }
 
   void _onForegroundMessage() {
@@ -99,11 +91,10 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
   }
 
   void _listenTokenRefresh() {
-  messaging.onTokenRefresh.listen((token) {
-    print('FCM token refreshed: $token');
-  });
-}
-
+    messaging.onTokenRefresh.listen((token) {
+      debugPrint('FCM token refreshed: $token');
+    });
+  }
 
   void requestPermissions() async {
     NotificationSettings settings = await messaging.requestPermission(
